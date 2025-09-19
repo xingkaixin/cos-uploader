@@ -29,9 +29,13 @@ func NewLogger(config *LogConfig) (*Logger, error) {
 		Compress:   true,
 	})
 
-	log.SetFormatter(&logrus.JSONFormatter{
+	log.SetFormatter(&logrus.TextFormatter{
 		TimestampFormat: "2006-01-02 15:04:05",
+		FullTimestamp:   true,
+		DisableColors:   true,
 	})
+
+	log.SetReportCaller(true)
 
 	if err := os.MkdirAll(filepath.Dir(config.Path), 0755); err != nil {
 		return nil, err

@@ -11,9 +11,10 @@ import (
 
 type Uploader struct {
 	client *cos.Client
+	logger *Logger
 }
 
-func NewUploader(config *COSConfig) *Uploader {
+func NewUploader(config *COSConfig, logger *Logger) *Uploader {
 	baseURL := fmt.Sprintf("%s://%s-%s.cos.%s.%s",
 		config.Schema, config.BucketName, config.AppID, config.Region, config.Domain)
 	serviceURL := baseURL
@@ -33,10 +34,21 @@ func NewUploader(config *COSConfig) *Uploader {
 		},
 	})
 
-	return &Uploader{client: client}
+	return &Uploader{
+		client: client,
+		logger: logger,
+	}
 }
 
 func (u *Uploader) UploadFile(localFile, objectKey string) error {
+	u.logger.Infof("Starting upload: file=%s, object_key=%s", localFile, objectKey)
+
 	_, err := u.client.Object.PutFromFile(context.Background(), objectKey, localFile, nil)
-	return err
+	if err != nil {
+		u.logger.WithError(err).Errorf("Upload failed: file=%s, object_key=%s", localFile, objectKey)
+		return err
+	}
+
+	u.logger.Infof("Upload completed: file=%s, object_key=%s", localFile, objectKey)
+	return nil
 }

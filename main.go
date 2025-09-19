@@ -30,7 +30,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	uploader := NewUploader(&config.COS)
+	uploader := NewUploader(&config.COS, logger)
 
 	err = uploader.UploadFile(args.LocalFile, args.ObjectKey)
 	if err != nil {
