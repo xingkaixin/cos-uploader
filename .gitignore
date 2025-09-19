@@ -1,0 +1,7 @@
+app.toml
+gyzq.toml
+dist/
+.claude/
+tests/
+upload.log
+cos-uploader
