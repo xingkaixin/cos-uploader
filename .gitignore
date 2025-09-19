@@ -1,6 +1,7 @@
 app.toml
 gyzq.toml
 dist/
+release/
 .claude/
 tests/
 upload.log

@@ -1,30 +1,30 @@
-# COS Uploader Release 20250919-180548
+# COS Uploader Release 20250919-203747
 
-发布时间: 2025-09-19 18:06:02
+发布时间: 2025-09-19 20:38:02
 
 ## 下载链接
 
 ### macOS (Darwin)
-- [Intel x86_64](packages/cos-uploader-20250919-180548-darwin-amd64.tar.gz)
-- [Apple Silicon ARM64](packages/cos-uploader-20250919-180548-darwin-arm64.tar.gz)
+- [Intel x86_64](packages/cos-uploader-20250919-203747-darwin-amd64.tar.gz)
+- [Apple Silicon ARM64](packages/cos-uploader-20250919-203747-darwin-arm64.tar.gz)
 
 ### Linux
-- [x86_64](packages/cos-uploader-20250919-180548-linux-amd64.tar.gz)
-- [ARM64](packages/cos-uploader-20250919-180548-linux-arm64.tar.gz)
+- [x86_64](packages/cos-uploader-20250919-203747-linux-amd64.tar.gz)
+- [ARM64](packages/cos-uploader-20250919-203747-linux-arm64.tar.gz)
 
 ### Windows
-- [x86_64](packages/cos-uploader-20250919-180548-windows-amd64.zip)
-- [ARM64](packages/cos-uploader-20250919-180548-windows-arm64.zip)
+- [x86_64](packages/cos-uploader-20250919-203747-windows-amd64.zip)
+- [ARM64](packages/cos-uploader-20250919-203747-windows-arm64.zip)
 
 ## 安装说明
 
 ### macOS / Linux
 ```bash
 # 下载对应平台的二进制文件
-tar -xzf cos-uploader-20250919-180548-darwin-amd64.tar.gz  # Intel Mac
-tar -xzf cos-uploader-20250919-180548-darwin-arm64.tar.gz  # Apple Silicon
-tar -xzf cos-uploader-20250919-180548-linux-amd64.tar.gz  # Linux x86_64
-tar -xzf cos-uploader-20250919-180548-linux-arm64.tar.gz  # Linux ARM64
+tar -xzf cos-uploader-20250919-203747-darwin-amd64.tar.gz  # Intel Mac
+tar -xzf cos-uploader-20250919-203747-darwin-arm64.tar.gz  # Apple Silicon
+tar -xzf cos-uploader-20250919-203747-linux-amd64.tar.gz  # Linux x86_64
+tar -xzf cos-uploader-20250919-203747-linux-arm64.tar.gz  # Linux ARM64
 
 # 移动到PATH目录
 sudo mv cos-uploader-* /usr/local/bin/cos-uploader
@@ -44,7 +44,7 @@ cos-uploader --help
 
 ## 校验文件完整性
 ```bash
-sha256sum -c packages/cos-uploader-20250919-180548-checksums.txt
+sha256sum -c packages/cos-uploader-20250919-203747-checksums.txt
 ```
 
 ## 使用示例
