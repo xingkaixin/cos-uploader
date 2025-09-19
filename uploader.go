@@ -14,8 +14,8 @@ type Uploader struct {
 }
 
 func NewUploader(config *COSConfig) *Uploader {
-	baseURL := fmt.Sprintf("https://%s-%s.cos.%s.myqcloud.com",
-		config.BucketName, config.AppID, config.Region)
+	baseURL := fmt.Sprintf("%s://%s-%s.cos.%s.%s",
+		config.Schema, config.BucketName, config.AppID, config.Region, config.Domain)
 	serviceURL := baseURL
 
 	u, _ := url.Parse(baseURL)

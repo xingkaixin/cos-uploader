@@ -18,6 +18,7 @@ type COSConfig struct {
 	AppID      string `toml:"AppID"`
 	Region     string `toml:"Region"`
 	Domain     string `toml:"Domain"`
+	Schema     string `toml:"Schema"`
 }
 
 type LogConfig struct {
@@ -56,6 +57,15 @@ func (c *Config) Validate() error {
 	}
 	if c.COS.Region == "" {
 		return &ConfigError{"COS.Region is required"}
+	}
+	if c.COS.Domain == "" {
+		return &ConfigError{"COS.Domain is required"}
+	}
+	if c.COS.Schema == "" {
+		return &ConfigError{"COS.Schema is required"}
+	}
+	if c.Log.Level == "" {
+		return &ConfigError{"Log.Level is required"}
 	}
 	if c.Log.Path == "" {
 		return &ConfigError{"Log.Path is required"}
