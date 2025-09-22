@@ -49,17 +49,21 @@ build_platform() {
 
     log_info "Building $platform/$arch..."
 
-    local output_name="$BINARY_NAME-$platform-$arch"
+    # 创建平台目录
+    local platform_dir="$DIST_DIR/$platform-$arch"
+    mkdir -p "$platform_dir"
+
+    local output_name="$BINARY_NAME"
     if [ "$platform" = "windows" ]; then
-        output_name="$output_name.exe"
+        output_name="$BINARY_NAME.exe"
     fi
 
     GOOS=$platform GOARCH=$arch go build \
         -ldflags "-X main.Version=$VERSION -X main.BuildTime=$BUILD_TIME" \
-        -o "$DIST_DIR/$output_name" .
+        -o "$platform_dir/$output_name" .
 
     if [ $? -eq 0 ]; then
-        log_success "Built $platform/$arch -> $output_name"
+        log_success "Built $platform/$arch -> $platform_dir/$output_name"
     else
         log_error "Failed to build $platform/$arch"
         exit 1
@@ -71,18 +75,19 @@ package_platform() {
     local platform=$1
     local arch=$2
 
-    local binary_name="$BINARY_NAME-$platform-$arch"
+    local platform_dir="$platform-$arch"
+    local binary_name="$BINARY_NAME"
     if [ "$platform" = "windows" ]; then
-        binary_name="$binary_name.exe"
+        binary_name="$BINARY_NAME.exe"
         local archive_name="$BINARY_NAME-$VERSION-$platform-$arch.zip"
         mkdir -p "$DIST_DIR/packages"
         cd "$DIST_DIR"
-        zip -j "packages/$archive_name" "$binary_name"
+        zip -j "packages/$archive_name" "$platform_dir/$binary_name"
     else
         local archive_name="$BINARY_NAME-$VERSION-$platform-$arch.tar.gz"
         mkdir -p "$DIST_DIR/packages"
         cd "$DIST_DIR"
-        tar -czf "packages/$archive_name" "$binary_name"
+        tar -czf "packages/$archive_name" -C "$platform_dir" "$binary_name"
     fi
 
     log_success "Packaged $platform/$arch -> $archive_name"
@@ -155,19 +160,20 @@ main() {
             # 然后打包（在同一个目录上下文中）
             for platform in "${PLATFORMS[@]}"; do
                 for arch in "${ARCHITECTURES[@]}"; do
-                    local binary_name="$BINARY_NAME-$platform-$arch"
+                    local platform_dir="$platform-$arch"
+                    local binary_name="$BINARY_NAME"
                     if [ "$platform" = "windows" ]; then
-                        binary_name="$binary_name.exe"
+                        binary_name="$BINARY_NAME.exe"
                         local archive_name="$BINARY_NAME-$VERSION-$platform-$arch.zip"
                         mkdir -p "$DIST_DIR/packages"
                         cd "$DIST_DIR"
-                        zip -j "packages/$archive_name" "$binary_name"
+                        zip -j "packages/$archive_name" "$platform_dir/$binary_name"
                         cd ..
                     else
                         local archive_name="$BINARY_NAME-$VERSION-$platform-$arch.tar.gz"
                         mkdir -p "$DIST_DIR/packages"
                         cd "$DIST_DIR"
-                        tar -czf "packages/$archive_name" "$binary_name"
+                        tar -czf "packages/$archive_name" -C "$platform_dir" "$binary_name"
                         cd ..
                     fi
                     log_success "Packaged $platform/$arch -> $archive_name"

@@ -46,22 +46,22 @@ build-all: $(foreach platform,$(PLATFORMS),$(foreach arch,$(ARCHITECTURES),build
 
 # 单个平台构建目标
 build-darwin-amd64:
-	GOOS=darwin GOARCH=amd64 go build $(LDFLAGS) -o $(DIST_DIR)/$(BINARY_NAME)-darwin-amd64 .
+	GOOS=darwin GOARCH=amd64 go build $(LDFLAGS) -o $(DIST_DIR)/darwin-amd64/$(BINARY_NAME) .
 
 build-darwin-arm64:
-	GOOS=darwin GOARCH=arm64 go build $(LDFLAGS) -o $(DIST_DIR)/$(BINARY_NAME)-darwin-arm64 .
+	GOOS=darwin GOARCH=arm64 go build $(LDFLAGS) -o $(DIST_DIR)/darwin-arm64/$(BINARY_NAME) .
 
 build-linux-amd64:
-	GOOS=linux GOARCH=amd64 go build $(LDFLAGS) -o $(DIST_DIR)/$(BINARY_NAME)-linux-amd64 .
+	GOOS=linux GOARCH=amd64 go build $(LDFLAGS) -o $(DIST_DIR)/linux-amd64/$(BINARY_NAME) .
 
 build-linux-arm64:
-	GOOS=linux GOARCH=arm64 go build $(LDFLAGS) -o $(DIST_DIR)/$(BINARY_NAME)-linux-arm64 .
+	GOOS=linux GOARCH=arm64 go build $(LDFLAGS) -o $(DIST_DIR)/linux-arm64/$(BINARY_NAME) .
 
 build-windows-amd64:
-	GOOS=windows GOARCH=amd64 go build $(LDFLAGS) -o $(DIST_DIR)/$(BINARY_NAME)-windows-amd64.exe .
+	GOOS=windows GOARCH=amd64 go build $(LDFLAGS) -o $(DIST_DIR)/windows-amd64/$(BINARY_NAME).exe .
 
 build-windows-arm64:
-	GOOS=windows GOARCH=arm64 go build $(LDFLAGS) -o $(DIST_DIR)/$(BINARY_NAME)-windows-arm64.exe .
+	GOOS=windows GOARCH=arm64 go build $(LDFLAGS) -o $(DIST_DIR)/windows-arm64/$(BINARY_NAME).exe .
 
 # 创建发布包
 package: build-all
@@ -69,14 +69,14 @@ package: build-all
 	@mkdir -p $(DIST_DIR)/packages
 
 	# 创建tar.gz包（Linux/Darwin）
-	cd $(DIST_DIR) && tar -czf packages/$(BINARY_NAME)-$(VERSION)-darwin-amd64.tar.gz $(BINARY_NAME)-darwin-amd64
-	cd $(DIST_DIR) && tar -czf packages/$(BINARY_NAME)-$(VERSION)-darwin-arm64.tar.gz $(BINARY_NAME)-darwin-arm64
-	cd $(DIST_DIR) && tar -czf packages/$(BINARY_NAME)-$(VERSION)-linux-amd64.tar.gz $(BINARY_NAME)-linux-amd64
-	cd $(DIST_DIR) && tar -czf packages/$(BINARY_NAME)-$(VERSION)-linux-arm64.tar.gz $(BINARY_NAME)-linux-arm64
+	cd $(DIST_DIR) && tar -czf packages/$(BINARY_NAME)-$(VERSION)-darwin-amd64.tar.gz -C darwin-amd64 $(BINARY_NAME)
+	cd $(DIST_DIR) && tar -czf packages/$(BINARY_NAME)-$(VERSION)-darwin-arm64.tar.gz -C darwin-arm64 $(BINARY_NAME)
+	cd $(DIST_DIR) && tar -czf packages/$(BINARY_NAME)-$(VERSION)-linux-amd64.tar.gz -C linux-amd64 $(BINARY_NAME)
+	cd $(DIST_DIR) && tar -czf packages/$(BINARY_NAME)-$(VERSION)-linux-arm64.tar.gz -C linux-arm64 $(BINARY_NAME)
 
 	# 创建zip包（Windows）
-	cd $(DIST_DIR) && zip -j packages/$(BINARY_NAME)-$(VERSION)-windows-amd64.zip $(BINARY_NAME)-windows-amd64.exe
-	cd $(DIST_DIR) && zip -j packages/$(BINARY_NAME)-$(VERSION)-windows-arm64.zip $(BINARY_NAME)-windows-arm64.exe
+	cd $(DIST_DIR) && zip -j packages/$(BINARY_NAME)-$(VERSION)-windows-amd64.zip windows-amd64/$(BINARY_NAME).exe
+	cd $(DIST_DIR) && zip -j packages/$(BINARY_NAME)-$(VERSION)-windows-arm64.zip windows-arm64/$(BINARY_NAME).exe
 
 	@echo "Packages created in $(DIST_DIR)/packages/"
 

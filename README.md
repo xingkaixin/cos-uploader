@@ -49,25 +49,18 @@ make build-windows-arm64   # Windows ARM64
 VERSION=1.0.0 ./scripts/build.sh package
 ```
 
-### 打包和发布
-```bash
-# 创建完整发布包
-./scripts/package.sh release
-
-# 创建Docker支持文件
-./scripts/package.sh docker
-
-# 创建Homebrew formula
-./scripts/package.sh homebrew
-
-# 清理所有构建文件
-./scripts/package.sh clean
-```
-
 ### 构建产物说明
 - `dist/` - 编译输出目录
+  - `dist/darwin-amd64/` - macOS Intel x86_64
+  - `dist/darwin-arm64/` - macOS Apple Silicon
+  - `dist/linux-amd64/` - Linux x86_64
+  - `dist/linux-arm64/` - Linux ARM64
+  - `dist/windows-amd64/` - Windows x86_64
+  - `dist/windows-arm64/` - Windows ARM64
 - `dist/packages/` - 打包文件目录
-- `release/` - 完整发布包目录
+
+
+**注意**: 各平台的二进制文件统一命名为`cos-uploader`，压缩包文件名包含平台和架构信息。
 
 ### 支持的平台
 - **Darwin (macOS)**: Intel x86_64, Apple Silicon ARM64
